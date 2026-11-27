@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تطبيق العدّاد</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f4f6f9;
+      color: #1e293b;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      text-align: center;
+      width: min(92vw, 360px);
+    }
+
+    .label {
+      font-size: 1rem;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+
+    .count {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.5rem 0 2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem 1.4rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-inc {
+      background: #2563eb;
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-inc:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-reset {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-reset:hover {
+      background: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="label">العدد الحالي</div>
+    <div id="count" class="count">0</div>
+    <div class="actions">
+      <button id="incBtn" class="btn-inc" type="button">عدّ (+1)</button>
+      <button id="resetBtn" class="btn-reset" type="button">تصفير</button>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "my_counter_value";
+    const countEl = document.getElementById("count");
+    const incBtn = document.getElementById("incBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let count = Number(localStorage.getItem(STORAGE_KEY)) || 0;
+
+    function render() {
+      countEl.textContent = count;
+      localStorage.setItem(STORAGE_KEY, String(count));
+    }
+
+    incBtn.addEventListener("click", () => {
+      count += 1;
+      render();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
